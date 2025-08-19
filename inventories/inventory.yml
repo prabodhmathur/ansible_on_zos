@@ -1,0 +1,8 @@
+source_system:
+  hosts:
+    zos_hosts:
+      ansible_host: 204.90.115.200
+      ansible_user: z06939
+      ansible_ssh_pass: klc95yrr
+      host_key_checking: false
+      ansible_ssh_transfer_method: sftp

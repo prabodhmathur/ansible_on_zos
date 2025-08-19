@@ -1,0 +1,6 @@
+---
+- name: Execute operator command
+  hosts: zos_hosts
+  tasks:
+  ibm.ibm_zos_core: 
+
