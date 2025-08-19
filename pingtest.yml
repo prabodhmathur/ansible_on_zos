@@ -1,0 +1,31 @@
+---
+- name: Various console commands
+  hosts: all
+  collections:
+    - ibm.ibm_zos_core
+  gather_facts: no
+
+  environment: "{{ environment_vars }}"
+
+  tasks:
+  #  - name: Ping host {{ inventory_hostname }}
+  #    ansible.builtin.ping:
+  #    register: result
+  #  - name: Print a test message
+  #    ansible.builtin.debug:
+  #      msg: "{{ result.ping }}"
+    - name: Display IPL INFO
+      zos_operator:
+        cmd: 'D IPLINFO'
+      register: result
+    - name: Ping Response
+      debug:
+        msg: "{{ result }}"
+
+  #  - name: Ping host {{ inventory_hostname }}
+  #    zos_ping:
+  #    register: result
+
+  #  - name: Ping Response
+  #    debug:
+  #      msg: "{{ result.ping }}"
